@@ -1,0 +1,293 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  line-height: 1.6;
+  padding-top: 50px; /* tinggi navbar */
+}
+
+/* ================= HEADER / NAVBAR ================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: #0f172a;
+  color: white;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 40px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.logo h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: white;
+}
+
+/* DESKTOP MENU */
+nav ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #60a5fa;
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+/* ================= HERO ================= */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(to right, #1e3a8a, #2563eb);
+  display: flex;
+  align-items: center;
+  padding: 100px 60px;
+  color: white;
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 40px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.hero-text p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.hero-image {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 20px;
+  position: relative;
+  z-index: 1;
+  transition: 0.4s ease;
+}
+
+/* Glow Effect */
+.hero-image::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  background: linear-gradient(45deg, #2563eb, #7c3aed, #2563eb);
+  border-radius: 25px;
+  filter: blur(25px);
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.hero-image:hover img {
+  transform: scale(1.05);
+}
+
+/* ================= SECTION ================= */
+.section {
+  padding: 100px 60px;
+  text-align: center;
+}
+
+.bg-light {
+  background: #f4f4f4;
+}
+
+/* ================= CARD ================= */
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  width: 260px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* ================= BUTTON ================= */
+.btn {
+  background: #2563eb;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+a {
+  color: black;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.btn:hover {
+  background: #1e40af;
+}
+
+/* ================= FORM ================= */
+form {
+  max-width: 400px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+form input,
+form textarea {
+  margin-bottom: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: #0f172a;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.social-media img {
+  width: 35px;
+  transition: 0.3s ease;
+}
+
+.social-media img:hover {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 10px #e1306c);
+}
+
+/* ================= ANIMATION ================= */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 1s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 768px) {
+  header {
+    padding: 20px;
+  }
+
+  /* Hamburger muncul */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Menu mobile */
+  nav {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: #0f172a;
+    width: 220px;
+    display: none;
+    padding: 20px;
+    border-radius: 10px 0 0 10px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav.active {
+    display: block;
+  }
+
+  .hero {
+    padding: 100px 20px;
+  }
+
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-text h1 {
+    font-size: 32px;
+  }
+
+  .hero-image img {
+    max-width: 250px;
+  }
+}
